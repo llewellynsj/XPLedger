@@ -132,10 +132,36 @@ end
 
 local Reconcile, QueueReconcile
 
+-- Debug window: what happened between two reconciles, printed by
+-- "/xpst debug". Opened by the first XP-related event of a window.
+local function DebugWindow()
+    if not ns.debugWindow then
+        ns.debugWindow = { chat = 0, chatRested = 0, barStart = ns.barGain or 0, poolBefore = lastRestedPool, split = {} }
+    end
+    return ns.debugWindow
+end
+ns.DebugWindow = DebugWindow
+
+local function PrintDebug(w, restedBooked)
+    if not (ns.db and ns.db.debug) or not w then return end
+    local poolAfter = ReadRestedPool() or 0
+    local poolBefore = w.poolBefore or poolAfter
+    local parts = {}
+    for cat, amount in pairs(w.split) do
+        if amount ~= 0 then parts[#parts + 1] = cat .. " " .. amount end
+    end
+    table.sort(parts)
+    local text = string.format("|cff33ccccXPST|r chat %d (rested in msg %d) | bar +%d | pool %d -> %d (drop %d) | rested booked %d | %s",
+        w.chat, w.chatRested, (ns.barGain or 0) - w.barStart, poolBefore, poolAfter, poolBefore - poolAfter,
+        restedBooked, #parts > 0 and table.concat(parts, ", ") or "no split")
+    if DEFAULT_CHAT_FRAME then DEFAULT_CHAT_FRAME:AddMessage(text) else print(text) end
+end
+
 local function UpdateRestedPool()
     if not ns.char then return end
     local current = ReadRestedPool()
     if current == nil then return end
+    if lastRestedPool and current < lastRestedPool then DebugWindow() end
     if lastRestedPool == nil then
         lastRestedPool = current
     elseif current < lastRestedPool then
@@ -160,6 +186,7 @@ Reconcile = function()
     ns.pendingRested = 0
     local kills = ns.windowKill
     ns.windowKill = nil
+    local restedBooked = 0
     local missing = (ns.barGain or 0) - (ns.evGain or 0)
     if r > 0 then
         -- On this client the kill message gives base XP only, so the bonus
@@ -168,6 +195,7 @@ Reconcile = function()
         if restedPart > 0 then
             ns.Commit("rested", restedPart) -- also raises evGain by restedPart
             missing = missing - restedPart
+            restedBooked = restedPart
         end
         -- Clients whose kill message already includes the bonus: move the
         -- rest of it out of the kill source it was booked under.
@@ -176,7 +204,9 @@ Reconcile = function()
             for _, cat in ipairs({ "dungeon", "world" }) do
                 local amount = kills[cat] or 0
                 if excess > 0 and amount > 0 then
-                    excess = excess - ns.MoveXP(cat, "rested", math.min(excess, amount))
+                    local moved = ns.MoveXP(cat, "rested", math.min(excess, amount))
+                    excess = excess - moved
+                    restedBooked = restedBooked + moved
                 end
             end
         end
@@ -193,6 +223,9 @@ Reconcile = function()
     elseif missing < 0 then
         ns.evGain = ns.barGain
     end
+    local debugWindow = ns.debugWindow
+    ns.debugWindow = nil
+    PrintDebug(debugWindow, restedBooked)
 end
 
 QueueReconcile = function()
@@ -205,6 +238,7 @@ local function OnXPUpdate()
     if not ns.char then return end
     local xp, maxXP = ns.SafeNumber(UnitXP("player")), ns.SafeNumber(UnitXPMax("player"))
     if not xp or not maxXP then return end
+    DebugWindow()
     UpdateRestedPool()
     if ns.lastXP == nil then ns.lastXP, ns.lastMax = xp, maxXP; return end
     local delta
@@ -259,6 +293,9 @@ frame:SetScript("OnEvent", function(_, event, ...)
             local kind, _, xp, rested = ParseXP(text)
             if kind == "kill" and xp then
                 local category, amount = InstanceCategory(), xp + (rested or 0)
+                local w = DebugWindow()
+                w.chat = w.chat + amount
+                w.chatRested = w.chatRested + (rested or 0)
                 ns.Commit(category, amount, 0)
                 -- Remembered until the next reconcile, in case the rested
                 -- bonus turns out to be included in this amount.

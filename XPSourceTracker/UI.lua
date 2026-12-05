@@ -231,6 +231,11 @@ SlashCmdList.XPSOURCETRACKER = function(msg)
     msg = type(msg) == "string" and msg:lower():match("^%s*(.-)%s*$") or ""
     if msg == "quests" then
         if ns.PrintQuests then ns.PrintQuests() end
+    elseif msg == "debug" then
+        if ns.db then
+            ns.db.debug = not ns.db.debug
+            print("XP Source Tracker: debug output " .. (ns.db.debug and "on" or "off"))
+        end
     else
         ns.ToggleWindow()
     end

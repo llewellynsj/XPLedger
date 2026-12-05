@@ -106,6 +106,10 @@ function ns.Commit(category, amount, rested, questID)
         C.questIDs[questID] = q
     end
     ns.evGain = (ns.evGain or 0) + amount
+    local window = ns.DebugWindow and ns.DebugWindow()
+    if window then
+        window.split[category] = (window.split[category] or 0) + amount
+    end
     if ns.Refresh then ns.Refresh() end
     return level
 end
@@ -121,6 +125,11 @@ function ns.MoveXP(from, to, amount, level)
     if amount <= 0 then return 0 end
     C.cat[from] = (C.cat[from] or 0) - amount
     C.cat[to] = (C.cat[to] or 0) + amount
+    if ns.debugWindow then
+        local split = ns.debugWindow.split
+        split[from] = (split[from] or 0) - amount
+        split[to] = (split[to] or 0) + amount
+    end
     local L = ns.GetLevelRecord(level or CommitLevel())
     local levelAmount = math.min(amount, L.cat[from] or 0)
     L.cat[from] = (L.cat[from] or 0) - levelAmount

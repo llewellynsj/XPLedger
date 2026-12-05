@@ -8,7 +8,7 @@ A lightweight World of Warcraft addon for **WoW Forever** that shows where your 
   world kills, dungeon kills, rested bonus, quests, dungeon quests, exploration, and other/unidentified XP.
 - **Rested bonus** is its own source. It is never counted in world or dungeon kills.
 - **Dungeon quests** are told apart from ordinary quests. A quest counts as a dungeon quest when:
-  - it is in the addon's built-in dungeon quest list, or
+  - it is in the addon's built-in list of about 400 dungeon quests (every quest that sits under a 5-player dungeon's name in the quest log, generated from ForeverDB), or
   - it sat under a dungeon's name in your quest log, or
   - it carries the Dungeon quest tag, or
   - the DungeonJournal addon is loaded and lists it (optional; not required).
@@ -47,7 +47,11 @@ The addon lives in the `XPSourceTracker/` folder of this repository (the folder 
 
 An unpackaged checkout shows "dev" as its version in the window title.
 
-`XPSourceTracker/DungeonQuestData.lua` is generated; see the scripts in `tools/` and the header of that file for its source. They run on Node.js.
+`XPSourceTracker/DungeonQuestData.lua` is generated from [ForeverDB](https://github.com/foreverfraddons/forever-db) by `tools/gen_foreverdb_dungeon_quests.js` (Node.js). Download `forever.zip` from ForeverDB's releases, extract it outside this repository, then run:
+
+    node tools/gen_foreverdb_dungeon_quests.js <extracted ForeverDB folder> XPSourceTracker/DungeonQuestData.lua
+
+ForeverDB is only used at build time; the addon does not need it installed.
 
 ## Releases
 
@@ -61,12 +65,30 @@ Releases are built by the [BigWigsMods packager](https://github.com/BigWigsMods/
 
 The packager writes the tag into the `.toc` version, builds the zip, creates a GitHub release and uploads it to CurseForge. CurseForge uploads need the repository secret `CF_API_KEY` (a CurseForge API token) and the project ID in the `.toc` (`## X-Curse-Project-ID`).
 
+## Licence and credits
+
+XP Source Tracker is free software, licensed under the GNU General Public License v3.0 (see [LICENSE](LICENSE)).
+
+The built-in dungeon quest list (`XPSourceTracker/DungeonQuestData.lua`) is generated from **[ForeverDB](https://github.com/foreverfraddons/forever-db)** by Fatedfr and contributors, distributed under GPL-3.0. ForeverDB's quest data comes from:
+
+- **[QuestieDB](https://github.com/Questie/QuestieDB)** (WoW Forever data and corrections) by the Questie team, GPL-3.0
+- **[VMaNGOS](https://github.com/vmangos/core)** world database, GPL-2.0-or-later
+- **[cMaNGOS classic-db](https://github.com/cmangos/classic-db)**, GPL-3.0
+- **[pfQuest](https://github.com/shagu/pfQuest)** database by Shagu, MIT
+- **[AllTheThings](https://github.com/ATTWoWAddon/AllTheThings)**, MIT
+- in-game recordings by WoW Forever players
+
+See ForeverDB's LICENSE-DATA.txt for the full list of its sources and their licences. When the optional [DungeonJournal](https://www.curseforge.com/wow/addons/dungeonjournal) addon is installed, XP Source Tracker also reads its quest lists while the game is running; none of its data is included here.
+
+World of Warcraft and related names are trademarks of Blizzard Entertainment. This addon is not affiliated with Blizzard Entertainment.
+
 ## Changelog
 
 ### 0.4.1
 - Version now comes from the release tag.
 - New `/xpst debug` diagnostics for checking rested XP in game.
-- The built-in dungeon quest list now covers WoW Forever's own dungeons and quest IDs instead of classic-only IDs. Manual overrides are in `ns.DUNGEON_QUEST_OVERRIDES` in `DungeonQuests.lua`.
+- The built-in dungeon quest list is now generated from ForeverDB and covers WoW Forever's own dungeons and quest IDs. Manual overrides are in `ns.DUNGEON_QUEST_OVERRIDES` in `DungeonQuests.lua`.
+- Licensed under GPL-3.0.
 - Packaging for CurseForge and GitHub releases.
 
 ### 0.4.0

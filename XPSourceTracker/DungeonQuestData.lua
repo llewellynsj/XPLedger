@@ -1,12 +1,28 @@
 local ADDON, ns = ...
 
--- GENERATED FILE. Do not edit by hand; regenerate instead.
--- Source: Questie 11.37.1 Classic Era quest database (Database/Classic/classicQuestDB.lua),
--- with its classicQuestFixes zoneOrSort corrections, minus unconditionally blacklisted quests.
--- Every quest whose zoneOrSort (the quest-log header) is a classic 5-player dungeon. Raids are not included.
--- Generated 2026-12-05.
-ns.GENERATED_DUNGEON_QUESTS = {
-    -- Blackfathom Deeps (12)
+-- GENERATED FILE. Do not edit by hand; run tools/gen_foreverdb_dungeon_quests.js instead.
+-- Source: ForeverDB 2026-12-05 (data hash 6dc917cf66cffc7d), https://github.com/foreverfraddons/forever-db
+-- Its quest data comes from QuestieDB (WoW Forever) and the other projects credited in README.md.
+-- Licence: GPL-3.0. Every quest whose quest-log header (zoneOrSort) is a 5-player dungeon.
+-- Generated 2026-12-05. [questID] = "Dungeon name", -- quest title
+ns.DUNGEON_QUEST_IDS = {
+    -- Alcaz Prison (15)
+    [95262] = "Alcaz Prison", -- The Secret Prison
+    [95263] = "Alcaz Prison", -- Somber News
+    [95309] = "Alcaz Prison", -- No Orc Left Behind
+    [95454] = "Alcaz Prison", -- The Honor of the Kor'kron
+    [95483] = "Alcaz Prison", -- Thrall Needs to Know
+    [96332] = "Alcaz Prison", -- A Little Payback
+    [96334] = "Alcaz Prison", -- Blood Red Bandanas
+    [96335] = "Alcaz Prison", -- The Man in the Iron Chains
+    [96337] = "Alcaz Prison", -- More Valuable Than Gold
+    [96369] = "Alcaz Prison", -- Bad News for Folkar
+    [96376] = "Alcaz Prison", -- State Secrets
+    [96377] = "Alcaz Prison", -- State Secrets
+    [96379] = "Alcaz Prison", -- State Secrets
+    [96381] = "Alcaz Prison", -- A Bit of Wet Work
+    [96772] = "Alcaz Prison", -- The Dragon's Journal
+    -- Blackfathom Deeps (14)
     [971] = "Blackfathom Deeps", -- Knowledge in the Deeps
     [1198] = "Blackfathom Deeps", -- In Search of Thaelrid
     [1199] = "Blackfathom Deeps", -- Twilight Falls
@@ -19,7 +35,21 @@ ns.GENERATED_DUNGEON_QUESTS = {
     [6565] = "Blackfathom Deeps", -- Allegiance to the Old Gods
     [6921] = "Blackfathom Deeps", -- Amongst the Ruins
     [6922] = "Blackfathom Deeps", -- Baron Aquanis
-    -- Blackrock Depths (41)
+    [78916] = "Blackfathom Deeps", -- The Heart of the Void
+    [78917] = "Blackfathom Deeps", -- The Heart of the Void
+    -- Blackmaw Hold (11)
+    [92065] = "Blackmaw Hold", -- Blackmaw Reclamation
+    [92066] = "Blackmaw Hold", -- The Twin Bears
+    [92067] = "Blackmaw Hold", -- Feeding Time!
+    [92069] = "Blackmaw Hold", -- Claws That Rend, Tusks that Gore
+    [92070] = "Blackmaw Hold", -- A Lost Memento
+    [92343] = "Blackmaw Hold", -- Get to the Roots of It
+    [92344] = "Blackmaw Hold", -- Get to the Roots of It
+    [96246] = "Blackmaw Hold", -- Blackmaw Pouches
+    [97173] = "Blackmaw Hold", -- Blackmaw Magic
+    [97198] = "Blackmaw Hold", -- Blackmaw Magic
+    [97327] = "Blackmaw Hold", -- Blackmaw Pouches
+    -- Blackrock Depths (43)
     [3801] = "Blackrock Depths", -- Dark Iron Legacy
     [3802] = "Blackrock Depths", -- Dark Iron Legacy
     [3907] = "Blackrock Depths", -- Disharmony of Fire
@@ -61,7 +91,9 @@ ns.GENERATED_DUNGEON_QUESTS = {
     [7201] = "Blackrock Depths", -- The Last Element
     [7604] = "Blackrock Depths", -- A Binding Contract
     [9015] = "Blackrock Depths", -- The Challenge
-    -- Blackrock Spire (37)
+    [82062] = "Blackrock Depths", -- Ever After
+    [97197] = "Blackrock Depths", -- Fragment of the Firelands
+    -- Blackrock Spire (38)
     [4701] = "Blackrock Spire", -- Put Her Down
     [4724] = "Blackrock Spire", -- The Pack Mistress
     [4729] = "Blackrock Spire", -- Kibler's Exotic Pets
@@ -86,7 +118,7 @@ ns.GENERATED_DUNGEON_QUESTS = {
     [4983] = "Blackrock Spire", -- Bijou's Reconnaissance Report
     [5001] = "Blackrock Spire", -- Bijou's Belongings
     [5002] = "Blackrock Spire", -- Message to Maxwell
-    [5047] = "Blackrock Spire", -- Finkle Einhorn, At Your Service!
+    [5047] = "Blackrock Spire", -- Pip Quickwit, At Your Service!
     [5081] = "Blackrock Spire", -- Maxwell's Mission
     [5089] = "Blackrock Spire", -- General Drakkisath's Command
     [5102] = "Blackrock Spire", -- General Drakkisath's Demise
@@ -99,8 +131,19 @@ ns.GENERATED_DUNGEON_QUESTS = {
     [8966] = "Blackrock Spire", -- The Left Piece of Lord Valthalak's Amulet
     [8989] = "Blackrock Spire", -- The Right Piece of Lord Valthalak's Amulet
     [8995] = "Blackrock Spire", -- Mea Culpa, Lord Valthalak
-    -- Dire Maul (33)
+    [98325] = "Blackrock Spire", -- Blood and Thunder
+    -- City of Dalaran (8)
+    [92456] = "City of Dalaran", -- A Green Sample
+    [92457] = "City of Dalaran", -- Starving Arcane
+    [92458] = "City of Dalaran", -- Heart of Disruption
+    [92489] = "City of Dalaran", -- Power Overwhelming
+    [96984] = "City of Dalaran", -- Heart of Disruption
+    [96986] = "City of Dalaran", -- The Grave Knight
+    [96987] = "City of Dalaran", -- Opportunistic Education
+    [96988] = "City of Dalaran", -- Source of Power
+    -- Dire Maul (39)
     [1193] = "Dire Maul", -- A Broken Trap
+    [1318] = "Dire Maul", -- Unfinished Gordok Business
     [5518] = "Dire Maul", -- The Gordok Ogre Suit
     [5519] = "Dire Maul", -- The Gordok Ogre Suit
     [5525] = "Dire Maul", -- Free Knot!
@@ -108,6 +151,7 @@ ns.GENERATED_DUNGEON_QUESTS = {
     [7429] = "Dire Maul", -- Free Knot!
     [7441] = "Dire Maul", -- Pusillin and the Elder Azj'Tordin
     [7461] = "Dire Maul", -- The Madness Within
+    [7462] = "Dire Maul", -- The Treasure of the Shen'dralar
     [7481] = "Dire Maul", -- Elven Legends
     [7482] = "Dire Maul", -- Elven Legends
     [7483] = "Dire Maul", -- Libram of Rapidity
@@ -126,6 +170,8 @@ ns.GENERATED_DUNGEON_QUESTS = {
     [7504] = "Dire Maul", -- Holy Bologna: What the Light Won't Tell You
     [7505] = "Dire Maul", -- Frost Shock and You
     [7506] = "Dire Maul", -- The Emerald Dream...
+    [7507] = "Dire Maul", -- Nostro's Compendium
+    [7508] = "Dire Maul", -- The Forging of Quel'Serrar
     [7703] = "Dire Maul", -- Unfinished Gordok Business
     [7877] = "Dire Maul", -- The Treasure of the Shen'dralar
     [8948] = "Dire Maul", -- Anthion's Old Friend
@@ -133,7 +179,24 @@ ns.GENERATED_DUNGEON_QUESTS = {
     [8950] = "Dire Maul", -- The Instigator's Enchantment
     [8967] = "Dire Maul", -- The Left Piece of Lord Valthalak's Amulet
     [8990] = "Dire Maul", -- The Right Piece of Lord Valthalak's Amulet
-    -- Gnomeregan (21)
+    [84555] = "Dire Maul", -- Nostro's Compendium
+    [98685] = "Dire Maul", -- Libram of Binding
+    -- Excavation Site: Wetlands (14)
+    [95646] = "Excavation Site: Wetlands", -- Horrors in the Highland
+    [95647] = "Excavation Site: Wetlands", -- Lost in the Thicket Things
+    [95663] = "Excavation Site: Wetlands", -- Dragonmaw Rumors
+    [95664] = "Excavation Site: Wetlands", -- Elder Knowledge
+    [95682] = "Excavation Site: Wetlands", -- Open the Maw
+    [95697] = "Excavation Site: Wetlands", -- Changing Tastes
+    [95737] = "Excavation Site: Wetlands", -- Seeking Caitlin
+    [95772] = "Excavation Site: Wetlands", -- Songblade Search
+    [95795] = "Excavation Site: Wetlands", -- Fallen in the Fen
+    [95809] = "Excavation Site: Wetlands", -- Heartwoven
+    [95810] = "Excavation Site: Wetlands", -- Lost Relic Carry
+    [98815] = "Excavation Site: Wetlands", -- Highland Hides
+    [98823] = "Excavation Site: Wetlands", -- Earthen Echo
+    [98824] = "Excavation Site: Wetlands", -- Prehistoric Prism
+    -- Gnomeregan (29)
     [2841] = "Gnomeregan", -- Rig Wars
     [2842] = "Gnomeregan", -- Chief Engineer Scooty
     [2843] = "Gnomeregan", -- Gnomer-gooooone!
@@ -155,7 +218,31 @@ ns.GENERATED_DUNGEON_QUESTS = {
     [2952] = "Gnomeregan", -- The Sparklematic 5200!
     [2953] = "Gnomeregan", -- More Sparklematic Action
     [2962] = "Gnomeregan", -- The Only Cure is More Green Glow
-    -- Maraudon (11)
+    [4601] = "Gnomeregan", -- The Sparklematic 5200!
+    [4602] = "Gnomeregan", -- The Sparklematic 5200!
+    [4603] = "Gnomeregan", -- More Sparklematic Action
+    [4604] = "Gnomeregan", -- More Sparklematic Action
+    [4605] = "Gnomeregan", -- The Sparklematic 5200!
+    [4606] = "Gnomeregan", -- The Sparklematic 5200!
+    [80324] = "Gnomeregan", -- The Mad King
+    [80325] = "Gnomeregan", -- The Mad King
+    -- Krol'dok Stronghold (15)
+    [94968] = "Krol'dok Stronghold", -- Eye of Mugg
+    [94969] = "Krol'dok Stronghold", -- Krol'dok No More!
+    [94972] = "Krol'dok Stronghold", -- Tome of Twilight
+    [94973] = "Krol'dok Stronghold", -- Krol'dok Moulding
+    [94974] = "Krol'dok Stronghold", -- Key Ingredients
+    [94975] = "Krol'dok Stronghold", -- A Token of Vengeance
+    [94980] = "Krol'dok Stronghold", -- Krol'dok Moulding
+    [94981] = "Krol'dok Stronghold", -- Key Ingredients
+    [94982] = "Krol'dok Stronghold", -- Eye of Mugg
+    [94983] = "Krol'dok Stronghold", -- Twilight Mementos
+    [94984] = "Krol'dok Stronghold", -- Tome of Twilight
+    [94997] = "Krol'dok Stronghold", -- Lingering Essence
+    [94998] = "Krol'dok Stronghold", -- Curios of Curiosity
+    [95056] = "Krol'dok Stronghold", -- Krol'dok No More!
+    [96771] = "Krol'dok Stronghold", -- Vengeance of the Highborne
+    -- Maraudon (13)
     [7028] = "Maraudon", -- Twisted Evils
     [7029] = "Maraudon", -- Vyletongue Corruption
     [7041] = "Maraudon", -- Vyletongue Corruption
@@ -167,13 +254,16 @@ ns.GENERATED_DUNGEON_QUESTS = {
     [7067] = "Maraudon", -- The Pariah's Instructions
     [7068] = "Maraudon", -- Shadowshard Fragments
     [7070] = "Maraudon", -- Shadowshard Fragments
-    -- Ragefire Chasm (5)
+    [93404] = "Maraudon", -- Rot and Regret
+    [96776] = "Maraudon", -- An'she's Radiance
+    -- Ragefire Chasm (6)
     [5722] = "Ragefire Chasm", -- Searching for the Lost Satchel
     [5723] = "Ragefire Chasm", -- Testing an Enemy's Strength
     [5724] = "Ragefire Chasm", -- Returning the Lost Satchel
+    [5725] = "Ragefire Chasm", -- The Power to Destroy...
     [5728] = "Ragefire Chasm", -- Hidden Enemies
     [5761] = "Ragefire Chasm", -- Slaying the Beast
-    -- Razorfen Downs (7)
+    -- Razorfen Downs (10)
     [3341] = "Razorfen Downs", -- Bring the End
     [3523] = "Razorfen Downs", -- Scourge of the Downs
     [3525] = "Razorfen Downs", -- Extinguishing the Idol
@@ -181,6 +271,9 @@ ns.GENERATED_DUNGEON_QUESTS = {
     [6521] = "Razorfen Downs", -- An Unholy Alliance
     [6522] = "Razorfen Downs", -- An Unholy Alliance
     [6626] = "Razorfen Downs", -- A Host of Evil
+    [93604] = "Razorfen Downs", -- Agamaggan's Blood
+    [96773] = "Razorfen Downs", -- The Coldbringer's Eye
+    [97196] = "Razorfen Downs", -- The Coldbringer's Eye
     -- Razorfen Kraul (6)
     [1101] = "Razorfen Kraul", -- The Crone of the Kraul
     [1102] = "Razorfen Kraul", -- A Vengeful Fate
@@ -188,13 +281,29 @@ ns.GENERATED_DUNGEON_QUESTS = {
     [1142] = "Razorfen Kraul", -- Mortality Wanes
     [1144] = "Razorfen Kraul", -- Willix the Importer
     [1221] = "Razorfen Kraul", -- Blueleaf Tubers
-    -- Scarlet Monastery (6)
+    -- Ruins of Lordaeron (13)
+    [92401] = "Ruins of Lordaeron", -- A Frightened Request
+    [92415] = "Ruins of Lordaeron", -- Remember That I Love You
+    [92421] = "Ruins of Lordaeron", -- Light's Justice
+    [92422] = "Ruins of Lordaeron", -- The Wrath of Rath'mael
+    [95189] = "Ruins of Lordaeron", -- Crest of Lordaeron
+    [95195] = "Ruins of Lordaeron", -- Bloodied Insignia
+    [95204] = "Ruins of Lordaeron", -- Crest of Lordaeron
+    [95216] = "Ruins of Lordaeron", -- The New Plague
+    [95250] = "Ruins of Lordaeron", -- Abominable Creatures
+    [97288] = "Ruins of Lordaeron", -- Unending Torment
+    [97289] = "Ruins of Lordaeron", -- Unending Torment
+    [97291] = "Ruins of Lordaeron", -- Unending Torment
+    [97292] = "Ruins of Lordaeron", -- Unending Torment
+    -- Scarlet Monastery (8)
+    [1048] = "Scarlet Monastery", -- Into The Scarlet Monastery
     [1049] = "Scarlet Monastery", -- Compendium of the Fallen
     [1050] = "Scarlet Monastery", -- Mythology of the Titans
     [1051] = "Scarlet Monastery", -- Vorrel's Revenge
     [1053] = "Scarlet Monastery", -- In the Name of the Light
     [1113] = "Scarlet Monastery", -- Hearts of Zeal
     [1160] = "Scarlet Monastery", -- Test of Lore
+    [96800] = "Scarlet Monastery", -- Past Due
     -- Scholomance (12)
     [4771] = "Scholomance", -- Dawn's Gambit
     [5341] = "Scholomance", -- Barov Family Fortune
@@ -217,7 +326,7 @@ ns.GENERATED_DUNGEON_QUESTS = {
     [5125] = "Stratholme", -- Aurius' Reckoning
     [5212] = "Stratholme", -- The Flesh Does Not Lie
     [5213] = "Stratholme", -- The Active Agent
-    [5214] = "Stratholme", -- The Great Fras Siabi
+    [5214] = "Stratholme", -- The Great Ezra Grimm
     [5243] = "Stratholme", -- Houses of the Holy
     [5251] = "Stratholme", -- The Archivist
     [5262] = "Stratholme", -- The Truth Comes Crashing Down
@@ -229,22 +338,34 @@ ns.GENERATED_DUNGEON_QUESTS = {
     [8945] = "Stratholme", -- Dead Man's Plea
     [8968] = "Stratholme", -- The Left Piece of Lord Valthalak's Amulet
     [8991] = "Stratholme", -- The Right Piece of Lord Valthalak's Amulet
-    -- Sunken Temple (9)
-    [1445] = "Sunken Temple", -- The Temple of Atal'Hakkar
-    [1446] = "Sunken Temple", -- Jammal'an the Prophet
-    [1475] = "Sunken Temple", -- Into The Temple of Atal'Hakkar
-    [3373] = "Sunken Temple", -- The Essence of Eranikus
-    [3380] = "Sunken Temple", -- The Sunken Temple
-    [3446] = "Sunken Temple", -- Into the Depths
-    [3447] = "Sunken Temple", -- Secret of the Circle
-    [3528] = "Sunken Temple", -- The God Hakkar
-    [8733] = "Sunken Temple", -- Eranikus, Tyrant of the Dream
-    -- The Deadmines (5)
+    -- The Deadmines (6)
     [166] = "The Deadmines", -- The Defias Brotherhood
     [167] = "The Deadmines", -- Oh Brother. . .
     [168] = "The Deadmines", -- Collecting Memories
     [214] = "The Deadmines", -- Red Silk Bandanas
     [2040] = "The Deadmines", -- Underground Assault
+    [92753] = "The Deadmines", -- Destruction in Deadmines
+    -- The Drowned City (8)
+    [95775] = "The Drowned City", -- The Drowned City
+    [95776] = "The Drowned City", -- The Only Good Brinescale...
+    [95787] = "The Drowned City", -- Take Two With Water
+    [95788] = "The Drowned City", -- Magics of the Drowned City
+    [95789] = "The Drowned City", -- Shady Saltseers
+    [95791] = "The Drowned City", -- The Saltseer Captain
+    [96774] = "The Drowned City", -- Ancient Gurubashi Idol
+    [97130] = "The Drowned City", -- Ancient Gurubashi Secrets
+    -- The Hall of Thanes (4)
+    [96393] = "The Hall of Thanes", -- Old Ironforge Incursion
+    [96394] = "The Hall of Thanes", -- The Restless Dead
+    [96395] = "The Hall of Thanes", -- An Ancient Grudge
+    [96403] = "The Hall of Thanes", -- Important Heirlooms
+    -- The Shaper's Terrace (6)
+    [95790] = "The Shaper's Terrace", -- Digestible Research
+    [95924] = "The Shaper's Terrace", -- Panic at the Digsite
+    [95925] = "The Shaper's Terrace", -- Mapping the Way Forward
+    [95926] = "The Shaper's Terrace", -- The Dark Crystal
+    [95928] = "The Shaper's Terrace", -- Crystalline Elements
+    [97049] = "The Shaper's Terrace", -- Essence of Seeping Slimes
     -- The Stockade (6)
     [377] = "The Stockade", -- Crime and Punishment
     [378] = "The Stockade", -- The Fury Runs Deep
@@ -252,6 +373,16 @@ ns.GENERATED_DUNGEON_QUESTS = {
     [387] = "The Stockade", -- Quell The Uprising
     [388] = "The Stockade", -- The Color of Blood
     [391] = "The Stockade", -- The Stockade Riots
+    -- The Temple of Atal'Hakkar (9)
+    [1445] = "The Temple of Atal'Hakkar", -- The Temple of Atal'Hakkar
+    [1446] = "The Temple of Atal'Hakkar", -- Jammal'an the Prophet
+    [1475] = "The Temple of Atal'Hakkar", -- Into The Temple of Atal'Hakkar
+    [3373] = "The Temple of Atal'Hakkar", -- The Essence of Eranikus
+    [3380] = "The Temple of Atal'Hakkar", -- The Sunken Temple
+    [3446] = "The Temple of Atal'Hakkar", -- Into the Depths
+    [3447] = "The Temple of Atal'Hakkar", -- Secret of the Circle
+    [3528] = "The Temple of Atal'Hakkar", -- The God Hakkar
+    [8733] = "The Temple of Atal'Hakkar", -- Eranikus, Tyrant of the Dream
     -- Uldaman (29)
     [17] = "Uldaman", -- Uldaman Reagent Run
     [704] = "Uldaman", -- Agmond's Fate
@@ -292,7 +423,7 @@ ns.GENERATED_DUNGEON_QUESTS = {
     [1490] = "Wailing Caverns", -- Nara Wildmane
     [1491] = "Wailing Caverns", -- Smart Drinks
     [6981] = "Wailing Caverns", -- The Glowing Shard
-    -- Zul'Farrak (10)
+    -- Zul'Farrak (12)
     [2768] = "Zul'Farrak", -- Divino-matic Rod
     [2770] = "Zul'Farrak", -- Gahz'rilla
     [2846] = "Zul'Farrak", -- Tiara of the Deep
@@ -303,4 +434,6 @@ ns.GENERATED_DUNGEON_QUESTS = {
     [2991] = "Zul'Farrak", -- Nekrum's Medallion
     [3042] = "Zul'Farrak", -- Troll Temper
     [3527] = "Zul'Farrak", -- The Prophecy of Mosh'aru
+    [96770] = "Zul'Farrak", -- The Witch Doctor's Head
+    [96775] = "Zul'Farrak", -- Zum'rah's Head
 }

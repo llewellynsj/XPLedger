@@ -1,13 +1,17 @@
 local ADDON, ns = ...
 
--- Manual overrides, checked before the generated list in DungeonQuestData.lua.
+-- The built-in list, ns.DUNGEON_QUEST_IDS ([questID] = "Dungeon name"), is in
+-- DungeonQuestData.lua, generated from ForeverDB (GPL-3.0) at build time.
+
+-- Manual overrides, checked before the built-in list.
 -- [questID] = true counts the quest as a dungeon quest;
 -- [questID] = false forces it to count as an ordinary quest.
-ns.DUNGEON_QUEST_IDS = {
+ns.DUNGEON_QUEST_OVERRIDES = {
 }
 
 -- Quest-log headers (zone names) that mean the quest belongs to a dungeon.
--- Dungeon names from ForeverDungeonJournal, when it is loaded, are added too.
+-- Dungeon names from the built-in list, and from DungeonJournal when it is
+-- loaded, are added too.
 ns.DUNGEON_HEADERS = {
     ["Ragefire Chasm"] = true,
     ["Wailing Caverns"] = true,
@@ -36,6 +40,10 @@ ns.DUNGEON_HEADERS = {
     ["Scholomance"] = true,
     ["Stratholme"] = true,
 }
+-- Every dungeon named in the built-in list is a dungeon header too.
+for _, name in pairs(ns.DUNGEON_QUEST_IDS or {}) do
+    if type(name) == "string" then ns.DUNGEON_HEADERS[name] = true end
+end
 
 local DUNGEON_TAG_IDS = { [81] = true }
 if type(LE_QUEST_TAG_DUNGEON) == "number" then DUNGEON_TAG_IDS[LE_QUEST_TAG_DUNGEON] = true end
@@ -43,8 +51,9 @@ if type(Enum) == "table" and type(Enum.QuestTag) == "table" and type(Enum.QuestT
     DUNGEON_TAG_IDS[Enum.QuestTag.Dungeon] = true
 end
 
--- ForeverDungeonJournal ships a quest list for every dungeon. Read it once,
--- if that addon is loaded, as questID -> dungeon name.
+-- Optional extra: when the DungeonJournal addon is loaded, its live quest
+-- lists (including quests it adds at runtime) are read once, as
+-- questID -> dungeon name. The built-in list works without it.
 local fdjQuests
 local function LoadJournalQuests()
     if fdjQuests then return fdjQuests end
@@ -76,10 +85,10 @@ end
 function ns.IsDungeonQuest(id)
     id = tonumber(id)
     if not id then return false, nil end
-    local override = ns.DUNGEON_QUEST_IDS[id]
-    if override ~= nil then return override and true or false, "manual list" end
-    local generated = ns.GENERATED_DUNGEON_QUESTS and ns.GENERATED_DUNGEON_QUESTS[id]
-    if generated then return true, "quest list: " .. generated end
+    local override = ns.DUNGEON_QUEST_OVERRIDES[id]
+    if override ~= nil then return override and true or false, "manual override" end
+    local builtIn = ns.DUNGEON_QUEST_IDS and ns.DUNGEON_QUEST_IDS[id]
+    if builtIn then return true, "built-in list: " .. builtIn end
     local journal = LoadJournalQuests()[id]
     if journal then return true, "DungeonJournal: " .. journal end
     local info = ns.char and ns.char.questInfo and ns.char.questInfo[id]

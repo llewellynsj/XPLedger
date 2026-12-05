@@ -2,7 +2,9 @@ local ADDON, ns = ...
 local CATEGORIES = {
     { "world", "World kills" },
     { "dungeon", "Dungeon kills" },
+    { "rested", "Rested bonus" },
     { "quest", "Quests" },
+    { "dungeonquest", "Dungeon quests" },
     { "explore", "Exploration" },
     { "other", "Other / unidentified" },
 }
@@ -133,7 +135,9 @@ local function DrawOverview()
     local colours = {
         world = { 0.25, 0.72, 0.32 },
         dungeon = { 0.25, 0.55, 0.9 },
+        rested = { 0.35, 0.85, 0.85 },
         quest = { 0.85, 0.68, 0.2 },
+        dungeonquest = { 0.95, 0.5, 0.2 },
         explore = { 0.65, 0.48, 0.85 },
         other = { 0.55, 0.55, 0.55 },
     }
@@ -172,7 +176,6 @@ local function DrawLevels()
             local value = L.cat and L.cat[cat[1]] or 0
             if value > 0 then y = AddLine(y, "   " .. cat[2], ns.Num(value)) end
         end
-        if (L.rested or 0) > 0 then y = AddLine(y, "   Rested bonus (included above)", ns.Num(L.rested)) end
         y = y - 6
     end
     content:SetHeight(math.max(700, -y + 30))
@@ -194,7 +197,7 @@ local function CreateWindow()
     window:SetMovable(true); window:EnableMouse(true); window:RegisterForDrag("LeftButton")
     window:SetScript("OnDragStart", window.StartMoving); window:SetScript("OnDragStop", window.StopMovingOrSizing)
     window:SetClampedToScreen(true); window:Hide()
-    window.TitleText:SetText("XP Source Tracker")
+    window.TitleText:SetText(ns.version and ("XP Source Tracker v" .. ns.version) or "XP Source Tracker")
     overviewButton = CreateFrame("Button", nil, window, "PanelTabButtonTemplate")
     overviewButton:SetID(1); overviewButton:SetText("Overview"); overviewButton:SetPoint("TOPLEFT", window, "BOTTOMLEFT", 10, 2)
     levelsButton = CreateFrame("Button", nil, window, "PanelTabButtonTemplate")
@@ -224,4 +227,11 @@ end
 
 SLASH_XPSOURCETRACKER1 = "/xpst"
 SLASH_XPSOURCETRACKER2 = "/xptrack"
-SlashCmdList.XPSOURCETRACKER = function() ns.ToggleWindow() end
+SlashCmdList.XPSOURCETRACKER = function(msg)
+    msg = type(msg) == "string" and msg:lower():match("^%s*(.-)%s*$") or ""
+    if msg == "quests" then
+        if ns.PrintQuests then ns.PrintQuests() end
+    else
+        ns.ToggleWindow()
+    end
+end

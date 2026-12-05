@@ -130,6 +130,8 @@ local function ReadRestedPool()
     return value
 end
 
+local Reconcile, QueueReconcile
+
 local function UpdateRestedPool()
     if not ns.char then return end
     local current = ReadRestedPool()
@@ -139,10 +141,10 @@ local function UpdateRestedPool()
     elseif current < lastRestedPool then
         local bonus = math.floor((lastRestedPool - current) / 2 + 0.5)
         if bonus > 0 then
-            ns.char.rested = (ns.char.rested or 0) + bonus
-            local L = ns.GetLevelRecord(ns.level or ns.char.level or 1)
-            L.rested = (L.rested or 0) + bonus
-            if ns.Refresh then ns.Refresh() end
+            -- Booked as the "rested" source by the next reconcile, once the
+            -- XP bar gain for the same award is known.
+            ns.pendingRested = (ns.pendingRested or 0) + bonus
+            QueueReconcile()
         end
         lastRestedPool = current
     else
@@ -152,14 +154,39 @@ local function UpdateRestedPool()
     ns.char.restedPool = current
 end
 
-local function Reconcile()
+Reconcile = function()
     ns.reconcileQueued = false
+    local r = ns.pendingRested or 0
+    ns.pendingRested = 0
+    local kills = ns.windowKill
+    ns.windowKill = nil
     local missing = (ns.barGain or 0) - (ns.evGain or 0)
+    if r > 0 then
+        -- On this client the kill message gives base XP only, so the bonus
+        -- shows up as bar gain with no matching event.
+        local restedPart = math.min(r, math.max(missing, 0))
+        if restedPart > 0 then
+            ns.Commit("rested", restedPart) -- also raises evGain by restedPart
+            missing = missing - restedPart
+        end
+        -- Clients whose kill message already includes the bonus: move the
+        -- rest of it out of the kill source it was booked under.
+        local excess = r - restedPart
+        if excess > 0 and kills then
+            for _, cat in ipairs({ "dungeon", "world" }) do
+                local amount = kills[cat] or 0
+                if excess > 0 and amount > 0 then
+                    excess = excess - ns.MoveXP(cat, "rested", math.min(excess, amount))
+                end
+            end
+        end
+    end
     if missing > 0 then
         local pending = ns.pendingQuest
         ns.pendingQuest = nil
         if pending and GetTime() - pending.time < 6 then
-            ns.Commit("quest", missing, 0, pending.id)
+            local category = ns.IsDungeonQuest and ns.IsDungeonQuest(pending.id) and "dungeonquest" or "quest"
+            ns.Commit(category, missing, 0, pending.id)
         else
             ns.Commit("other", missing)
         end
@@ -168,7 +195,7 @@ local function Reconcile()
     end
 end
 
-local function QueueReconcile()
+QueueReconcile = function()
     if ns.reconcileQueued then return end
     ns.reconcileQueued = true
     C_Timer.After(0.8, Reconcile)
@@ -194,6 +221,7 @@ local function OnLogin()
     local C = ns.db.characters[key]
     if not C then C = { name = name, realm = realm, total = 0, rested = 0, cat = {}, levels = {}, questIDs = {}, firstSeen = time() }; ns.db.characters[key] = C end
     C.cat, C.levels = C.cat or {}, C.levels or {}
+    C.questIDs, C.questInfo = C.questIDs or {}, C.questInfo or {}
     ns.char, ns.charKey = C, key
     ns.level = ns.SafeNumber(UnitLevel("player")) or C.level or 1
     C.level = ns.level
@@ -202,6 +230,8 @@ local function OnLogin()
     lastRestedPool = ReadRestedPool()
     C.restedPool = lastRestedPool or 0
     ns.GetLevelRecord(ns.level)
+    ns.MigrateRested()
+    if ns.ScanQuestLog then pcall(ns.ScanQuestLog) end
     if ns.Refresh then ns.Refresh() end
 end
 
@@ -226,13 +256,22 @@ frame:SetScript("OnEvent", function(_, event, ...)
         local text = ...
         if type(text) == "string" then
             local kind, _, xp, rested = ParseXP(text)
-            if kind == "kill" and xp then ns.Commit(InstanceCategory(), xp + rested, 0) end
+            if kind == "kill" and xp then
+                local category, amount = InstanceCategory(), xp + (rested or 0)
+                ns.Commit(category, amount, 0)
+                -- Remembered until the next reconcile, in case the rested
+                -- bonus turns out to be included in this amount.
+                ns.windowKill = ns.windowKill or {}
+                ns.windowKill[category] = (ns.windowKill[category] or 0) + amount
+            end
         end
     elseif event == "QUEST_TURNED_IN" then
         local id, reward = ...
         id, reward = ns.SafeNumber(id), ns.SafeNumber(reward) or 0
         if id then
-            if reward > 0 then ns.Commit("quest", reward, 0, id)
+            if reward > 0 then
+                local category = ns.IsDungeonQuest and ns.IsDungeonQuest(id) and "dungeonquest" or "quest"
+                ns.Commit(category, reward, 0, id)
             else ns.pendingQuest = { id = id, time = GetTime() } end
         end
     elseif event == "CHAT_MSG_SYSTEM" or event == "UI_INFO_MESSAGE" then

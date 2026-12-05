@@ -30,8 +30,8 @@ Slash commands:
 
 ## Development
 
-The addon itself lives in the `XPSourceTracker/` folder of this repo (the folder name must match the `.toc`). Rather than copying it into the game, link it into AddOns with a directory junction from an elevated or normal Command Prompt, adjusting the WoW flavour folder (`_classic_era_`, `_classic_`, `_retail_`, ...) and install path:
+The addon itself lives in the `XPSourceTracker/` folder of this repo (the folder name must match the `.toc`). Rather than copying it into the game, link it into AddOns with a directory junction from an elevated or normal Command Prompt, for the WoW Forever client:
 
-    mklink /J "<WoW>\_classic_era_\Interface\AddOns\XPSourceTracker" "C:\Users\Llew\OneDrive\Documents\repos\XPST\XPSourceTracker"
+    mklink /J "F:\Games\Blizzard\World of Warcraft\_forever_\Interface\AddOns\XPSourceTracker" "C:\Users\Llew\OneDrive\Documents\repos\XPST\XPSourceTracker"
 
 Edits in the repo then show up in-game after a `/reload`. Release zips go in `dist/`, which is ignored by git.

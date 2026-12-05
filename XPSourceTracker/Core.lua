@@ -32,6 +32,9 @@ local function GetMetadata(field)
     if ok and type(value) == "string" and value ~= "" then return value end
 end
 ns.version = GetMetadata("Version")
+-- Unpackaged copies (a git checkout) still carry the packager's
+-- @project-version@ placeholder, so show "dev" for those.
+if ns.version and ns.version:sub(1, 1) == "@" then ns.version = "dev" end
 
 function ns.InitDB()
     XPSourceTrackerDB = XPSourceTrackerDB or { characters = {} }

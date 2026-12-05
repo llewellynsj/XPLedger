@@ -1,57 +1,78 @@
-XP Source Tracker 0.4.0
+# XP Source Tracker
 
-A lightweight World of Warcraft addon that tracks character XP by source.
+A lightweight World of Warcraft addon for **WoW Forever** that shows where your character's XP comes from.
 
-Install:
-1. Extract the XPSourceTracker folder into Interface/AddOns.
-2. Enable XP Source Tracker at the character selection screen.
-3. Type /xpst or /xptrack to open the window.
+## Features
 
-Features:
-- Lifetime XP totals by source and per-level breakdown.
-- World kills, dungeon kills, rested bonus, quests, dungeon quests, exploration, and other/unidentified XP.
-- Dungeon quests are told apart from ordinary quests. A quest counts as a dungeon quest if it is in the built-in list of 278 classic dungeon quests (every quest whose quest-log header is a dungeon, taken from Questie's quest database), in the DungeonJournal addon's quest lists when that addon is loaded, has the Dungeon quest tag, or sat under a dungeon's name in your quest log. Manual overrides go in DungeonQuests.lua.
-- Quests recorded earlier, including before 0.4.0, are reclassified at login, so their XP moves between Quests and Dungeon quests.
-- Window title shows the addon version.
-- Rested XP pool meter showing current amount against the estimated cap, including the Well Rested talent when detectable.
-- Estimate of time remaining to fill the rested pool, assuming the character logs out in an inn or capital city; includes Well Rested accumulation bonus when detectable.
-- Adds rested pool and time-to-full information to the base XP bar tooltip, replacing the redundant rested explanatory line when recognized.
-- Rested bonus is its own source and is not counted in world kills, dungeon kills or other.
-- Turned-in quests are kept in SavedVariables with their title, quest-log header and tag, so the classification can be reviewed.
+- Lifetime XP totals by source, plus a breakdown for each level:
+  world kills, dungeon kills, rested bonus, quests, dungeon quests, exploration, and other/unidentified XP.
+- **Rested bonus** is its own source. It is never counted in world or dungeon kills.
+- **Dungeon quests** are told apart from ordinary quests. A quest counts as a dungeon quest when:
+  - it is in the addon's built-in dungeon quest list, or
+  - it sat under a dungeon's name in your quest log, or
+  - it carries the Dungeon quest tag, or
+  - the DungeonJournal addon is loaded and lists it (optional; not required).
+- Quests recorded earlier are reclassified at login whenever the rules or the list change.
+- A rested XP meter showing your current rested pool against its cap, with an estimate of the time until it is full. The Well Rested talent is included when it can be detected.
+- Rested pool and time-to-full details added to the XP bar tooltip.
 
-Notes:
-- Rested XP accrues while logged out. The estimate assumes the faster inn/capital-city rate (5% of a level every 8 hours); logging out elsewhere is slower.
-- The rested pool is read from GetXPExhaustion. Its decrease is used to estimate the rested bonus consumed by kills, rather than relying only on the combat chat message format.
-- The Well Rested talent is detected by scanning the classic talent API for the talent name; each rank is treated as +4% accumulation and +4% cap, matching the 2/5 tooltip (+8%).
-- On WoW Forever the kill message gives base XP only; the rested bonus is the extra XP-bar gain, sized from the rested pool decrease and booked as "Rested bonus". If a client's kill message already includes the bonus, it is moved out of the kill source instead.
-- Quest details are read from the quest log while the quest is in it, because the turn-in event fires after it has left the log.
+## Install
+
+1. Download the latest release from CurseForge or from this repository's Releases page.
+2. Extract the `XPSourceTracker` folder into `World of Warcraft\_forever_\Interface\AddOns`.
+3. Enable XP Source Tracker at the character selection screen.
+4. Type `/xpst` in game.
+
+## Slash commands
+
+| Command | What it does |
+| --- | --- |
+| `/xpst` or `/xptrack` | Open or close the window |
+| `/xpst quests` | List recorded turned-in quests in chat: ID, title, XP, quest-log header, tag, and whether each counted as a dungeon quest (and why) |
+| `/xpst debug` | Toggle a diagnostic line in chat after each XP gain: chat-reported XP, XP bar gain, rested pool before and after, rested bonus booked, and the split by source |
+
+## How it works
+
+- XP gains are taken from the XP bar (`PLAYER_XP_UPDATE`) and attributed using the combat, quest and exploration messages that arrive alongside them. Anything left unexplained is booked as other/unidentified.
+- The rested bonus is sized from how much the rested pool (`GetXPExhaustion`) drops. If the kill message already included the bonus, it is moved out of the kill source.
+- The time-to-full estimate assumes you log out in an inn or capital city (5% of a level every 8 hours). Logging out elsewhere is slower.
+- Quest details are read from the quest log while the quest is still in it, because the turn-in event fires after it has left.
 - XP gained before installing the addon is not reconstructed.
-- This is an early build; verify the figures in-game, especially after kills that consume rested XP and around level-ups.
-
-Slash commands:
-/xpst or /xptrack - open or close the window
-/xpst quests - list recorded turned-in quests in chat (ID, title, XP, quest-log header, tag, and whether it counted as a dungeon quest)
 
 ## Development
 
-The addon itself lives in the `XPSourceTracker/` folder of this repo (the folder name must match the `.toc`). Rather than copying it into the game, link it into AddOns with a directory junction from an elevated or normal Command Prompt, for the WoW Forever client:
+The addon lives in the `XPSourceTracker/` folder of this repository (the folder name must match the `.toc`). To work on it, link that folder into your AddOns folder with a directory junction, then use `/reload` in game after each change:
 
-    mklink /J "F:\Games\Blizzard\World of Warcraft\_forever_\Interface\AddOns\XPSourceTracker" "C:\Users\Llew\OneDrive\Documents\repos\XPST\XPSourceTracker"
+    mklink /J "<WoW>\_forever_\Interface\AddOns\XPSourceTracker" "<repo>\XPSourceTracker"
 
-Edits in the repo then show up in-game after a `/reload`.
+An unpackaged checkout shows "dev" as its version in the window title.
 
-`XPSourceTracker/DungeonQuestData.lua` is generated by `tools/gen_dungeon_quests.js` from a local Questie install. It needs Node (VS Code's bundled runtime works: set `ELECTRON_RUN_AS_NODE=1` and run `Code.exe`):
+`XPSourceTracker/DungeonQuestData.lua` is generated; see the scripts in `tools/` and the header of that file for its source. They run on Node.js.
 
-    node tools/gen_dungeon_quests.js "F:\Games\Blizzard\World of Warcraft\_classic_era_\Interface\AddOns\Questie\Database" XPSourceTracker/DungeonQuestData.lua
+## Releases
 
-Release zips go in `dist/`, which is ignored by git.
+Releases are built by the [BigWigsMods packager](https://github.com/BigWigsMods/packager) in GitHub Actions (`.github/workflows/release.yml`, `.pkgmeta`). To release:
+
+1. Add the new version to the changelog below.
+2. Create and push an annotated tag:
+
+       git tag -a v0.4.1 -m "v0.4.1"
+       git push origin v0.4.1
+
+The packager writes the tag into the `.toc` version, builds the zip, creates a GitHub release and uploads it to CurseForge. CurseForge uploads need the repository secret `CF_API_KEY` (a CurseForge API token) and the project ID in the `.toc` (`## X-Curse-Project-ID`).
 
 ## Changelog
+
+### 0.4.1
+- Version now comes from the release tag.
+- New `/xpst debug` diagnostics for checking rested XP in game.
+- The built-in dungeon quest list now covers WoW Forever's own dungeons and quest IDs instead of classic-only IDs. Manual overrides are in `ns.DUNGEON_QUEST_OVERRIDES` in `DungeonQuests.lua`.
+- Packaging for CurseForge and GitHub releases.
 
 ### 0.4.0
 - Window title shows the addon version.
 - Rested bonus is its own source and is no longer counted in kills or other/unidentified. A one-time migration moves past rested bonus out of other/unidentified.
-- Dungeon quests are tracked as their own source, detected from a built-in list of 278 dungeon quests generated from Questie's database, the DungeonJournal addon's quest lists, the quest tag, a dungeon quest-log header, or a manual ID list. Previously recorded quests are reclassified at login.
+- Dungeon quests are tracked as their own source. Previously recorded quests are reclassified at login.
 - New `/xpst quests` command.
 
 ### 0.3.1

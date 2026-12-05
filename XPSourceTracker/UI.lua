@@ -197,7 +197,9 @@ local function CreateWindow()
     window:SetMovable(true); window:EnableMouse(true); window:RegisterForDrag("LeftButton")
     window:SetScript("OnDragStart", window.StartMoving); window:SetScript("OnDragStop", window.StopMovingOrSizing)
     window:SetClampedToScreen(true); window:Hide()
-    window.TitleText:SetText(ns.version and ("XP Source Tracker v" .. ns.version) or "XP Source Tracker")
+    local version = ns.version
+    if version and version ~= "dev" and not version:match("^v") then version = "v" .. version end
+    window.TitleText:SetText(version and ("XP Source Tracker " .. version) or "XP Source Tracker")
     overviewButton = CreateFrame("Button", nil, window, "PanelTabButtonTemplate")
     overviewButton:SetID(1); overviewButton:SetText("Overview"); overviewButton:SetPoint("TOPLEFT", window, "BOTTOMLEFT", 10, 2)
     levelsButton = CreateFrame("Button", nil, window, "PanelTabButtonTemplate")

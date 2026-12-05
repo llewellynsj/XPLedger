@@ -1,7 +1,7 @@
 ## Interface: 16001
 ## Title: XP Source Tracker
 ## Notes: Tracks character XP by source and level.
-## Version: 0.3.0
+## Version: 0.3.1
 ## SavedVariables: XPSourceTrackerDB
 
 Core.lua

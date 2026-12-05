@@ -1,4 +1,4 @@
-XP Source Tracker 0.3.0
+XP Source Tracker 0.3.1
 
 A lightweight World of Warcraft addon that tracks character XP by source.
 
@@ -35,3 +35,12 @@ The addon itself lives in the `XPSourceTracker/` folder of this repo (the folder
     mklink /J "F:\Games\Blizzard\World of Warcraft\_forever_\Interface\AddOns\XPSourceTracker" "C:\Users\Llew\OneDrive\Documents\repos\XPST\XPSourceTracker"
 
 Edits in the repo then show up in-game after a `/reload`. Release zips go in `dist/`, which is ignored by git.
+
+## Changelog
+
+### 0.3.1
+- Fixed a memory leak where the window recreated its widgets on every refresh.
+- XP from the gain that causes a level-up is now credited to the level it was earned in.
+
+### 0.3.0
+- Initial tracked version.

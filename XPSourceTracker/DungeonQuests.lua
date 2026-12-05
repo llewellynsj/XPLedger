@@ -1,6 +1,7 @@
 local ADDON, ns = ...
 
--- Manual overrides. [questID] = true counts the quest as a dungeon quest;
+-- Manual overrides, checked before the generated list in DungeonQuestData.lua.
+-- [questID] = true counts the quest as a dungeon quest;
 -- [questID] = false forces it to count as an ordinary quest.
 ns.DUNGEON_QUEST_IDS = {
 }
@@ -77,6 +78,8 @@ function ns.IsDungeonQuest(id)
     if not id then return false, nil end
     local override = ns.DUNGEON_QUEST_IDS[id]
     if override ~= nil then return override and true or false, "manual list" end
+    local generated = ns.GENERATED_DUNGEON_QUESTS and ns.GENERATED_DUNGEON_QUESTS[id]
+    if generated then return true, "quest list: " .. generated end
     local journal = LoadJournalQuests()[id]
     if journal then return true, "DungeonJournal: " .. journal end
     local info = ns.char and ns.char.questInfo and ns.char.questInfo[id]
@@ -161,6 +164,37 @@ function ns.ScanQuestLog()
                     tagID = tagID,
                 }
             end
+        end
+    end
+end
+
+-- Brings recorded quests in line with the current dungeon quest rules, so
+-- quests turned in before a quest was known to be a dungeon quest (or
+-- before 0.4.0) move between "quest" and "dungeonquest". Safe to run on
+-- every login: a quest only moves when its category changes. Records from
+-- before 0.4.0 have no level, so only the lifetime totals move for them.
+function ns.ReclassifyQuests()
+    local C = ns.char
+    if not C or type(C.questIDs) ~= "table" then return end
+    C.cat = C.cat or {}
+    for id, q in pairs(C.questIDs) do
+        if type(q) == "table" and (q.category == nil or q.category == "quest" or q.category == "dungeonquest") then
+            local from = q.category or "quest"
+            local isDungeon, reason = ns.IsDungeonQuest(id)
+            local to = isDungeon and "dungeonquest" or "quest"
+            local amount = math.min(tonumber(q.xp) or 0, C.cat[from] or 0)
+            if from ~= to and amount > 0 then
+                C.cat[from] = (C.cat[from] or 0) - amount
+                C.cat[to] = (C.cat[to] or 0) + amount
+                local L = q.level and C.levels and C.levels[q.level]
+                if type(L) == "table" and type(L.cat) == "table" then
+                    local levelAmount = math.min(amount, L.cat[from] or 0)
+                    L.cat[from] = (L.cat[from] or 0) - levelAmount
+                    L.cat[to] = (L.cat[to] or 0) + levelAmount
+                end
+            end
+            q.category = to
+            q.reason = reason
         end
     end
 end

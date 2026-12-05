@@ -232,6 +232,7 @@ local function OnLogin()
     ns.GetLevelRecord(ns.level)
     ns.MigrateRested()
     if ns.ScanQuestLog then pcall(ns.ScanQuestLog) end
+    if ns.ReclassifyQuests then pcall(ns.ReclassifyQuests) end
     if ns.Refresh then ns.Refresh() end
 end
 

@@ -6,6 +6,7 @@
 
 Core.lua
 Rested.lua
+DungeonQuestData.lua
 DungeonQuests.lua
 Tracker.lua
 UI.lua

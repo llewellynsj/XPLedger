@@ -233,11 +233,11 @@ function ns.PrintQuests()
     local C = ns.char
     local out = DEFAULT_CHAT_FRAME
     local function P(s) if out then out:AddMessage(s) else print(s) end end
-    if not C or type(C.questIDs) ~= "table" then P("XP Source Tracker: no quests recorded."); return end
+    if not C or type(C.questIDs) ~= "table" then P("XP Ledger: no quests recorded."); return end
     local ids = {}
     for id in pairs(C.questIDs) do ids[#ids + 1] = id end
     table.sort(ids, function(a, b) return (tonumber(a) or 0) < (tonumber(b) or 0) end)
-    P(string.format("XP Source Tracker: %d turned-in quests", #ids))
+    P(string.format("XP Ledger: %d turned-in quests", #ids))
     for _, id in ipairs(ids) do
         local q = C.questIDs[id]
         local counted

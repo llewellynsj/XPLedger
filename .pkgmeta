@@ -1,11 +1,11 @@
-# BigWigsMods packager settings. The addon lives in the XPSourceTracker/ subfolder;
+# BigWigsMods packager settings. The addon lives in the XPLedger/ subfolder;
 # move-folders lifts it to the root of the package so the zip contains
-# XPSourceTracker/XPSourceTracker.toc and the .lua files directly.
+# XPLedger/XPLedger.toc and the .lua files directly.
 # Untested: check a build (release.sh -d) before the first real release.
-package-as: XPSourceTracker
+package-as: XPLedger
 
 move-folders:
-  XPSourceTracker/XPSourceTracker: XPSourceTracker
+  XPLedger/XPLedger: XPLedger
 
 ignore:
   - tools

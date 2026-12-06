@@ -133,7 +133,7 @@ end
 local Reconcile, QueueReconcile
 
 -- Debug window: what happened between two reconciles, printed by
--- "/xpst debug". Opened by the first XP-related event of a window.
+-- "/xpl debug". Opened by the first XP-related event of a window.
 local function DebugWindow()
     if not ns.debugWindow then
         ns.debugWindow = { chat = 0, chatRested = 0, barStart = ns.barGain or 0, poolBefore = lastRestedPool, split = {} }
@@ -151,7 +151,7 @@ local function PrintDebug(w, restedBooked)
         if amount ~= 0 then parts[#parts + 1] = cat .. " " .. amount end
     end
     table.sort(parts)
-    local text = string.format("|cff33ccccXPST|r chat %d (rested in msg %d) | bar +%d | pool %d -> %d (drop %d) | rested booked %d | %s",
+    local text = string.format("|cff33ccccXPL|r chat %d (rested in msg %d) | bar +%d | pool %d -> %d (drop %d) | rested booked %d | %s",
         w.chat, w.chatRested, (ns.barGain or 0) - w.barStart, poolBefore, poolAfter, poolBefore - poolAfter,
         restedBooked, #parts > 0 and table.concat(parts, ", ") or "no split")
     if DEFAULT_CHAT_FRAME then DEFAULT_CHAT_FRAME:AddMessage(text) else print(text) end

@@ -1,4 +1,4 @@
-# XP Source Tracker
+# XP Ledger
 
 A lightweight World of Warcraft addon for **WoW Forever** that shows where your character's XP comes from.
 
@@ -19,17 +19,17 @@ A lightweight World of Warcraft addon for **WoW Forever** that shows where your 
 ## Install
 
 1. Download the latest release from CurseForge or from this repository's Releases page.
-2. Extract the `XPSourceTracker` folder into `World of Warcraft\_forever_\Interface\AddOns`.
-3. Enable XP Source Tracker at the character selection screen.
-4. Type `/xpst` in game.
+2. Extract the `XPLedger` folder into `World of Warcraft\_forever_\Interface\AddOns`.
+3. Enable XP Ledger at the character selection screen.
+4. Type `/xpl` in game.
 
 ## Slash commands
 
 | Command | What it does |
 | --- | --- |
-| `/xpst` or `/xptrack` | Open or close the window |
-| `/xpst quests` | List recorded turned-in quests in chat: ID, title, XP, quest-log header, tag, and whether each counted as a dungeon quest (and why) |
-| `/xpst debug` | Toggle a diagnostic line in chat after each XP gain: chat-reported XP, XP bar gain, rested pool before and after, rested bonus booked, and the split by source |
+| `/xpl` or `/xpledger` | Open or close the window |
+| `/xpl quests` | List recorded turned-in quests in chat: ID, title, XP, quest-log header, tag, and whether each counted as a dungeon quest (and why) |
+| `/xpl debug` | Toggle a diagnostic line in chat after each XP gain: chat-reported XP, XP bar gain, rested pool before and after, rested bonus booked, and the split by source |
 
 ## How it works
 
@@ -41,15 +41,15 @@ A lightweight World of Warcraft addon for **WoW Forever** that shows where your 
 
 ## Development
 
-The addon lives in the `XPSourceTracker/` folder of this repository (the folder name must match the `.toc`). To work on it, link that folder into your AddOns folder with a directory junction, then use `/reload` in game after each change:
+The addon lives in the `XPLedger/` folder of this repository (the folder name must match the `.toc`). To work on it, link that folder into your AddOns folder with a directory junction, then use `/reload` in game after each change:
 
-    mklink /J "<WoW>\_forever_\Interface\AddOns\XPSourceTracker" "<repo>\XPSourceTracker"
+    mklink /J "<WoW>\_forever_\Interface\AddOns\XPLedger" "<repo>\XPLedger"
 
 An unpackaged checkout shows "dev" as its version in the window title.
 
-`XPSourceTracker/DungeonQuestData.lua` is generated from [ForeverDB](https://github.com/foreverfraddons/forever-db) by `tools/gen_foreverdb_dungeon_quests.js` (Node.js). Download `forever.zip` from ForeverDB's releases, extract it outside this repository, then run:
+`XPLedger/DungeonQuestData.lua` is generated from [ForeverDB](https://github.com/foreverfraddons/forever-db) by `tools/gen_foreverdb_dungeon_quests.js` (Node.js). Download `forever.zip` from ForeverDB's releases, extract it outside this repository, then run:
 
-    node tools/gen_foreverdb_dungeon_quests.js <extracted ForeverDB folder> XPSourceTracker/DungeonQuestData.lua
+    node tools/gen_foreverdb_dungeon_quests.js <extracted ForeverDB folder> XPLedger/DungeonQuestData.lua
 
 ForeverDB is only used at build time; the addon does not need it installed.
 
@@ -60,16 +60,16 @@ Releases are built by the [BigWigsMods packager](https://github.com/BigWigsMods/
 1. Add the new version to the changelog below.
 2. Create and push an annotated tag:
 
-       git tag -a v0.4.1 -m "v0.4.1"
-       git push origin v0.4.1
+       git tag -a v0.5.0 -m "v0.5.0"
+       git push origin v0.5.0
 
 The packager writes the tag into the `.toc` version, builds the zip, creates a GitHub release and uploads it to CurseForge. CurseForge uploads need the repository secret `CF_API_KEY` (a CurseForge API token) and the project ID in the `.toc` (`## X-Curse-Project-ID`).
 
 ## Licence and credits
 
-XP Source Tracker is free software, licensed under the GNU General Public License v3.0 (see [LICENSE](LICENSE)).
+XP Ledger is free software, licensed under the GNU General Public License v3.0 (see [LICENSE](LICENSE)).
 
-The built-in dungeon quest list (`XPSourceTracker/DungeonQuestData.lua`) is generated from **[ForeverDB](https://github.com/foreverfraddons/forever-db)** by Fatedfr and contributors, distributed under GPL-3.0. ForeverDB's quest data comes from:
+The built-in dungeon quest list (`XPLedger/DungeonQuestData.lua`) is generated from **[ForeverDB](https://github.com/foreverfraddons/forever-db)** by Fatedfr and contributors, distributed under GPL-3.0. ForeverDB's quest data comes from:
 
 - **[QuestieDB](https://github.com/Questie/QuestieDB)** (WoW Forever data and corrections) by the Questie team, GPL-3.0
 - **[VMaNGOS](https://github.com/vmangos/core)** world database, GPL-2.0-or-later
@@ -78,11 +78,16 @@ The built-in dungeon quest list (`XPSourceTracker/DungeonQuestData.lua`) is gene
 - **[AllTheThings](https://github.com/ATTWoWAddon/AllTheThings)**, MIT
 - in-game recordings by WoW Forever players
 
-See ForeverDB's LICENSE-DATA.txt for the full list of its sources and their licences. When the optional [DungeonJournal](https://www.curseforge.com/wow/addons/dungeonjournal) addon is installed, XP Source Tracker also reads its quest lists while the game is running; none of its data is included here.
+See ForeverDB's LICENSE-DATA.txt for the full list of its sources and their licences. When the optional [DungeonJournal](https://www.curseforge.com/wow/addons/dungeonjournal) addon is installed, XP Ledger also reads its quest lists while the game is running; none of its data is included here.
 
 World of Warcraft and related names are trademarks of Blizzard Entertainment. This addon is not affiliated with Blizzard Entertainment.
 
 ## Changelog
+
+### 0.5.0
+- Renamed from XP Source Tracker to XP Ledger. The addon folder is now `XPLedger`.
+- New slash commands: `/xpl` (or `/xpledger`), `/xpl quests` and `/xpl debug`. `/xpst` and `/xptrack` are gone.
+- Saved data carries over from XP Source Tracker. Before the first login with XP Ledger, copy `WTF\Account\<account>\SavedVariables\XPSourceTracker.lua` to `XPLedger.lua` in the same folder; XP Ledger picks the data up from it.
 
 ### 0.4.1
 - Version now comes from the release tag.

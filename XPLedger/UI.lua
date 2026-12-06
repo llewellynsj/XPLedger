@@ -191,7 +191,7 @@ end
 
 local function CreateWindow()
     if window then return end
-    window = CreateFrame("Frame", "XPSourceTrackerFrame", UIParent, "BasicFrameTemplateWithInset")
+    window = CreateFrame("Frame", "XPLedgerFrame", UIParent, "BasicFrameTemplateWithInset")
     window:SetSize(430, 430)
     window:SetPoint("CENTER")
     window:SetMovable(true); window:EnableMouse(true); window:RegisterForDrag("LeftButton")
@@ -199,7 +199,7 @@ local function CreateWindow()
     window:SetClampedToScreen(true); window:Hide()
     local version = ns.version
     if version and version ~= "dev" and not version:match("^v") then version = "v" .. version end
-    window.TitleText:SetText(version and ("XP Source Tracker " .. version) or "XP Source Tracker")
+    window.TitleText:SetText(version and ("XP Ledger " .. version) or "XP Ledger")
     overviewButton = CreateFrame("Button", nil, window, "PanelTabButtonTemplate")
     overviewButton:SetID(1); overviewButton:SetText("Overview"); overviewButton:SetPoint("TOPLEFT", window, "BOTTOMLEFT", 10, 2)
     levelsButton = CreateFrame("Button", nil, window, "PanelTabButtonTemplate")
@@ -227,16 +227,16 @@ function ns.ToggleWindow()
     if window:IsShown() then window:Hide() else window:Show() end
 end
 
-SLASH_XPSOURCETRACKER1 = "/xpst"
-SLASH_XPSOURCETRACKER2 = "/xptrack"
-SlashCmdList.XPSOURCETRACKER = function(msg)
+SLASH_XPLEDGER1 = "/xpl"
+SLASH_XPLEDGER2 = "/xpledger"
+SlashCmdList.XPLEDGER = function(msg)
     msg = type(msg) == "string" and msg:lower():match("^%s*(.-)%s*$") or ""
     if msg == "quests" then
         if ns.PrintQuests then ns.PrintQuests() end
     elseif msg == "debug" then
         if ns.db then
             ns.db.debug = not ns.db.debug
-            print("XP Source Tracker: debug output " .. (ns.db.debug and "on" or "off"))
+            print("XP Ledger: debug output " .. (ns.db.debug and "on" or "off"))
         end
     else
         ns.ToggleWindow()

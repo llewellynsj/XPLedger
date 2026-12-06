@@ -37,9 +37,16 @@ ns.version = GetMetadata("Version")
 if ns.version and ns.version:sub(1, 1) == "@" then ns.version = "dev" end
 
 function ns.InitDB()
-    XPSourceTrackerDB = XPSourceTrackerDB or { characters = {} }
-    XPSourceTrackerDB.characters = XPSourceTrackerDB.characters or {}
-    ns.db = XPSourceTrackerDB
+    -- Carry data over from the addon's old name, XP Source Tracker. Its saved
+    -- variable is declared in the .toc so it still loads; once adopted it is
+    -- cleared so it stops being saved.
+    if XPLedgerDB == nil and type(XPSourceTrackerDB) == "table" then
+        XPLedgerDB = XPSourceTrackerDB
+    end
+    XPSourceTrackerDB = nil
+    XPLedgerDB = XPLedgerDB or { characters = {} }
+    XPLedgerDB.characters = XPLedgerDB.characters or {}
+    ns.db = XPLedgerDB
 end
 
 function ns.GetLevelRecord(level)

@@ -1,4 +1,4 @@
-// Generates XPSourceTracker/DungeonQuestData.lua from ForeverDB, the open WoW Forever
+// Generates XPLedger/DungeonQuestData.lua from ForeverDB, the open WoW Forever
 // database (https://github.com/foreverfraddons/forever-db, GPL-3.0).
 //
 // A quest counts as a dungeon quest when its zoneOrSort (the header it sits under in the
@@ -9,7 +9,7 @@
 // Usage (Node.js; VS Code's bundled runtime works with ELECTRON_RUN_AS_NODE=1):
 //   1. Download forever.zip from https://github.com/foreverfraddons/forever-db/releases
 //      and extract it somewhere outside this repository.
-//   2. node tools/gen_foreverdb_dungeon_quests.js <path to extracted ForeverDB folder> XPSourceTracker/DungeonQuestData.lua
+//   2. node tools/gen_foreverdb_dungeon_quests.js <path to extracted ForeverDB folder> XPLedger/DungeonQuestData.lua
 const fs = require('fs');
 const path = require('path');
 const [dbDir, outFile] = process.argv.slice(2);

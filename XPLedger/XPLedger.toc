@@ -1,10 +1,10 @@
 ## Interface: 16001
-## Title: XP Source Tracker
+## Title: XP Ledger
 ## Notes: Tracks character XP by source and level.
 ## Version: @project-version@
 ## Author: Llew
 # ## X-Curse-Project-ID: 000000  (fill in once the CurseForge project exists)
-## SavedVariables: XPSourceTrackerDB
+## SavedVariables: XPLedgerDB, XPSourceTrackerDB
 
 Core.lua
 Rested.lua

@@ -57,7 +57,7 @@ ForeverDB is only used at build time; the addon does not need it installed.
 
 Releases are built by the [BigWigsMods packager](https://github.com/BigWigsMods/packager) in GitHub Actions (`.github/workflows/release.yml`, `.pkgmeta`). To release:
 
-1. Add the new version to the changelog below.
+1. Add the new version to `CHANGELOG.md`. The packager uses it as the release notes.
 2. Create and push an annotated tag:
 
        git tag -a v0.5.0 -m "v0.5.0"
@@ -84,27 +84,4 @@ World of Warcraft and related names are trademarks of Blizzard Entertainment. Th
 
 ## Changelog
 
-### 0.5.0
-- Renamed from XP Source Tracker to XP Ledger. The addon folder is now `XPLedger`.
-- New slash commands: `/xpl` (or `/xpledger`), `/xpl quests` and `/xpl debug`. `/xpst` and `/xptrack` are gone.
-- Saved data carries over from XP Source Tracker. Before the first login with XP Ledger, copy `WTF\Account\<account>\SavedVariables\XPSourceTracker.lua` to `XPLedger.lua` in the same folder; XP Ledger picks the data up from it.
-
-### 0.4.1
-- Version now comes from the release tag.
-- New `/xpst debug` diagnostics for checking rested XP in game.
-- The built-in dungeon quest list is now generated from ForeverDB and covers WoW Forever's own dungeons and quest IDs. Manual overrides are in `ns.DUNGEON_QUEST_OVERRIDES` in `DungeonQuests.lua`.
-- Licensed under GPL-3.0.
-- Packaging for CurseForge and GitHub releases.
-
-### 0.4.0
-- Window title shows the addon version.
-- Rested bonus is its own source and is no longer counted in kills or other/unidentified. A one-time migration moves past rested bonus out of other/unidentified.
-- Dungeon quests are tracked as their own source. Previously recorded quests are reclassified at login.
-- New `/xpst quests` command.
-
-### 0.3.1
-- Fixed a memory leak where the window recreated its widgets on every refresh.
-- XP from the gain that causes a level-up is now credited to the level it was earned in.
-
-### 0.3.0
-- Initial tracked version.
+See [CHANGELOG.md](CHANGELOG.md).

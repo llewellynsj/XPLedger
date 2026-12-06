@@ -1,11 +1,14 @@
 # BigWigsMods packager settings. The addon lives in the XPLedger/ subfolder;
 # move-folders lifts it to the root of the package so the zip contains
 # XPLedger/XPLedger.toc and the .lua files directly.
-# Untested: check a build (release.sh -d) before the first real release.
 package-as: XPLedger
 
 move-folders:
   XPLedger/XPLedger: XPLedger
+
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown
 
 ignore:
   - tools

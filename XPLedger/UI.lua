@@ -197,6 +197,14 @@ local function CreateWindow()
     window:SetMovable(true); window:EnableMouse(true); window:RegisterForDrag("LeftButton")
     window:SetScript("OnDragStart", window.StartMoving); window:SetScript("OnDragStop", window.StopMovingOrSizing)
     window:SetClampedToScreen(true); window:Hide()
+    -- The template's close button may call HideUIPanel, which ignores frames that are not
+    -- registered UI panels on some clients, so hide the window directly.
+    local close = window.CloseButton or _G["XPLedgerFrameCloseButton"]
+    if close then
+        close:SetScript("OnClick", function() window:Hide() end)
+        close:SetFrameLevel(window:GetFrameLevel() + 10)
+    end
+    tinsert(UISpecialFrames, "XPLedgerFrame") -- Escape closes the window
     local version = ns.version
     if version and version ~= "dev" and not version:match("^v") then version = "v" .. version end
     window.TitleText:SetText(version and ("XP Ledger " .. version) or "XP Ledger")

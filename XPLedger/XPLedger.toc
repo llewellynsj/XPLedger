@@ -3,7 +3,7 @@
 ## Notes: Tracks character XP by source and level.
 ## Version: @project-version@
 ## Author: Llew
-# ## X-Curse-Project-ID: 000000  (fill in once the CurseForge project exists)
+## X-Curse-Project-ID: 1855366
 ## SavedVariables: XPLedgerDB, XPSourceTrackerDB
 
 Core.lua
